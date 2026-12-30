@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  /* STRICT ALLOWED BACKGROUND PALETTE */
+  --color-pearl: #F8F6F0;
+  --color-tomato: #E45B45;
+  --color-lightgrey: #E5E5E5;
+
+  /* Dark neutral text & subtle borders (do NOT use as background fills) */
+  --color-ink: #22211F;
+  --color-ink-secondary: #4D4B47;
+  --color-ink-muted: #6C6963;
+  --color-line: #CECBC4;
+  --color-line-strong: #B4B0A8;
+
+  /* Icon/indicator/stroke accents only (do NOT use as background fills) */
+  --color-icon-good: #2B6E4F;
+  --color-icon-warn: #A86408;
+  --color-icon-crit: #E45B45;
+  --color-icon-unknown: #6C6963;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 1px 3px rgba(34, 33, 31, 0.06), 0 1px 2px rgba(34, 33, 31, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(34, 33, 31, 0.08), 0 2px 4px rgba(34, 33, 31, 0.04);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #E5E5E5;
+    color: #22211F;
+    font-family: var(--font-sans);
+  }
+
+  * {
+    border-color: #CECBC4;
+  }
+
+  /* Custom subtle scrollbars strictly using allowed palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #E5E5E5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #F8F6F0;
+    border: 2px solid #E5E5E5;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E45B45;
+  }
+}
+
+/* Smooth focus ring strictly using Tomato outline */
+:focus-visible {
+  outline: 2px solid #E45B45;
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.8s ease-in-out infinite;
+}
