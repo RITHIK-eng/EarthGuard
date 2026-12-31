@@ -33,5 +33,5 @@ jobs:
           arduino-cli compile \
             --fqbn esp32:esp32:esp32 \
             --output-dir build \
-            ./esp32
+            ./erthguard_firmware
             
